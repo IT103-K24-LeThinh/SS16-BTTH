@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+<h1>Dashboard</h1>
+<p>
+    <a href="/admin/categories">Quản lý danh mục</a> |
+    <a href="/admin/products">Quản lý sản phẩm</a> |
+    <a href="/">Trang khách</a>
+</p>
+
+<h2>Tổng doanh thu: <span th:text="${#numbers.formatDecimal(totalRevenue, 1, 'POINT', 2, 'COMMA')}"></span></h2>
+
+<h3>Top 5 sản phẩm bán chạy</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID sản phẩm</th>
+        <th>Tên sản phẩm</th>
+        <th>Số lượng đã bán</th>
+        <th>Doanh thu</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${topProducts.isEmpty()}">
+        <td colspan="4">Chưa có dữ liệu</td>
+    </tr>
+    <tr th:each="item : ${topProducts}">
+        <td th:text="${item.productId}"></td>
+        <td th:text="${item.productName}"></td>
+        <td th:text="${item.totalQuantity}"></td>
+        <td th:text="${#numbers.formatDecimal(item.totalRevenue, 1, 'POINT', 2, 'COMMA')}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

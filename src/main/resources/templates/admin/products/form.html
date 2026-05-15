@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Sửa sản phẩm' : 'Thêm sản phẩm'"></title>
+</head>
+<body>
+<h1 th:text="${isEdit} ? 'Sửa sản phẩm' : 'Thêm sản phẩm'"></h1>
+<p><a href="/admin/products">Quay lại danh sách</a></p>
+
+<p th:if="${errorMessage}" style="color: red" th:text="${errorMessage}"></p>
+
+<form method="post"
+      th:object="${product}"
+      th:action="${isEdit} ? @{/admin/products/{id}(id=${product.id})} : @{/admin/products}">
+    <p>
+        <label>Tên sản phẩm:
+            <input type="text" th:field="*{name}">
+        </label>
+    </p>
+    <p>
+        <label>Mô tả:
+            <input type="text" th:field="*{description}">
+        </label>
+    </p>
+    <p>
+        <label>Giá:
+            <input type="number" min="0" step="0.01" th:field="*{price}">
+        </label>
+    </p>
+    <p>
+        <label>Tồn kho:
+            <input type="number" min="0" th:field="*{stock}">
+        </label>
+    </p>
+    <p>
+        <label>Danh mục:
+            <select th:field="*{category.id}">
+                <option value="">-- Chọn danh mục --</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+        </label>
+    </p>
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>

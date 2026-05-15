@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ sản phẩm</title>
+</head>
+<body>
+<h1>Danh sách sản phẩm</h1>
+<p>
+    <a href="/cart">Giỏ hàng (<span th:text="${cartCount}">0</span>)</a> |
+    <a href="/admin/dashboard">Admin Dashboard</a>
+</p>
+
+<p th:if="${successMessage}" style="color: green" th:text="${successMessage}"></p>
+<p th:if="${errorMessage}" style="color: red" th:text="${errorMessage}"></p>
+
+<form method="get" action="/">
+    <label>Tên sản phẩm:
+        <input type="text" name="keyword" th:value="${keyword}">
+    </label>
+    <label>Giá từ:
+        <input type="number" name="minPrice" step="0.01" min="0" th:value="${minPrice}">
+    </label>
+    <label>Đến:
+        <input type="number" name="maxPrice" step="0.01" min="0" th:value="${maxPrice}">
+    </label>
+    <label>Danh mục:
+        <select name="categoryId">
+            <option value="">Tất cả</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${categoryId != null and categoryId.equals(c.id)}"></option>
+        </select>
+    </label>
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+        <th>Mua</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${products.content.isEmpty()}">
+        <td colspan="6">Không có sản phẩm</td>
+    </tr>
+    <tr th:each="p : ${products.content}">
+        <td th:text="${p.id}"></td>
+        <td>
+            <div th:text="${p.name}"></div>
+            <small th:text="${p.description}"></small>
+        </td>
+        <td th:text="${p.category.name}"></td>
+        <td th:text="${#numbers.formatDecimal(p.price, 1, 'POINT', 2, 'COMMA')}"></td>
+        <td th:text="${p.stock}"></td>
+        <td>
+            <form method="post" action="/cart/add">
+                <input type="hidden" name="productId" th:value="${p.id}">
+                <input type="number" name="quantity" min="1" value="1">
+                <button type="submit" th:disabled="${p.stock <= 0}">Thêm giỏ</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${products.totalPages > 0}">
+    Trang hiện tại: <span th:text="${products.number + 1}"></span> / <span th:text="${products.totalPages}"></span>
+</p>
+
+<div th:if="${products.totalPages > 1}">
+    <a th:each="i : ${#numbers.sequence(0, products.totalPages - 1)}"
+       th:href="@{/(page=${i},keyword=${keyword},minPrice=${minPrice},maxPrice=${maxPrice},categoryId=${categoryId})}"
+       th:text="'Trang ' + ${i + 1}"></a>
+</div>
+</body>
+</html>

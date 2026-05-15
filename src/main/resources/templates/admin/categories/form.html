@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Sửa danh mục' : 'Thêm danh mục'"></title>
+</head>
+<body>
+<h1 th:text="${isEdit} ? 'Sửa danh mục' : 'Thêm danh mục'"></h1>
+<p><a href="/admin/categories">Quay lại danh sách</a></p>
+
+<p th:if="${errorMessage}" style="color: red" th:text="${errorMessage}"></p>
+
+<form method="post"
+      th:object="${category}"
+      th:action="${isEdit} ? @{/admin/categories/{id}(id=${category.id})} : @{/admin/categories}">
+    <p>
+        <label>Tên danh mục:
+            <input type="text" th:field="*{name}">
+        </label>
+    </p>
+    <p>
+        <label>Mô tả:
+            <input type="text" th:field="*{description}">
+        </label>
+    </p>
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
